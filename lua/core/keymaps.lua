@@ -38,9 +38,17 @@ vim.keymap.set("n", "<leader>pf", function()
 	text = text:gsub("[\r\n]+$", "") -- remove trailing newlines
 	vim.api.nvim_put({ "print(f'{" .. text .. "}')" }, "l", true, true)
 end, { desc = "Paste clipboard inside print()" })
+
 -- Diagnostic keymaps
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
+vim.diagnostic.config({
+    virtual_text = true,
+    signs = true,
+    underline = true,
+    update_in_insert = false,
+    severity_sort = true,
+})
 -- Escape terminal mode using 'jk'
 vim.keymap.set("t", "jk", "<C-\\><C-n>", { desc = "Exit terminal mode ?" })
 

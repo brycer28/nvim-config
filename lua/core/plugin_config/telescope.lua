@@ -1,4 +1,13 @@
-require("telescope").setup{}
+require("telescope").setup{
+    pickers = {
+        find_files = {
+            find_comand = {
+                "rg", "--files", "--ignore-case"
+            },
+        },
+    }
+}
+
 local builtin = require("telescope.builtin")
 
 vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = "Find Files" })

@@ -1,71 +1,130 @@
 local mason = require("mason")
 local mason_lspconfig = require("mason-lspconfig")
+local lspconfig = require("lspconfig")
 
 mason.setup()
 
-local lspconfig = require("lspconfig")
-
 local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
--- ADD NEW LSPS HERE
 local servers = {
-    "pyright", "lua_ls", "gopls"
+    "pyright",
+    "lua_ls",
+    "gopls",
+    "clangd",
+    "html",
+    "cssls",
+    "vtsls",
 }
 
 mason_lspconfig.setup({
     ensure_installed = servers,
-    automatic_installation = false,
 })
 
-for _, server in ipairs(servers) do
-    local opts = {
-        capabilities = capabilities,
-        on_attach = function(client, bufnr)
+local on_attach = function(client, bufnr)
+    local opts = { buffer = bufnr, noremap = true, silent = true }
 
-            local bufopts = { noremap = true, silent = true, buffer = bufnr }
-            vim.keymap.set("n", "gd", vim.lsp.buf.definition, bufopts)
-            vim.keymap.set("n", "K", vim.lsp.buf.hover, bufopts)
-            vim.keymap.set("n", "gr", vim.lsp.buf.references, bufopts)
-            vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, bufopts)
-        end,
-    }
+    vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+    vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+    vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+    vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+    vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
+    vim.keymap.set("n", "<leader>ld", vim.diagnostic.open_float, opts)
+    vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
+    vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+end
 
-    if server == "lua_ls" then
-        opts.settings = {
+local server_settings = {
+    lua_ls = {
+        settings = {
             Lua = {
-                diagnostics = {
-                    globals = { "vim" },
-                },
+                diagnostics = { globals = { "vim" } },
                 workspace = {
                     library = vim.api.nvim_get_runtime_file("", true),
                     checkThirdParty = false,
                 },
-                telemetry = {
-                    enable = true,
-                },
             },
-        }
-    elseif server == "pyright" then
-        opts.settings = {
-            python = {
+        },
+    },
+
+    pyright = {
+        settings = {
+            pyright = {
                 analysis = {
-                    typeCheckingMode = "basic",
-                    reportUnboundVariable = "none",
+                    typeCheckingMode = "off",
+                    autoSearchPaths = true,
+                    autoImportCompletions = true,
+                    useLibraryCodeForTypes = true,
                 },
             },
-        }
-    elseif server == "gopls" then
-        opts.settings = {
+        },
+    },
+
+    gopls = {
+        settings = {
             gopls = {
-                analyses = {
-                    unusedparams = true,
-                    shadow =  true,
-                },
+                analyses = { unusedparams = true, shadow = true },
                 staticcheck = true,
             },
+        },
+    },
 
-        }
-    end
+    clangd = {
+        cmd = { "clangd" },
+        filetypes = { "c", "cpp", "objc", "objcp" },
+        root_dir = lspconfig.util.root_pattern(
+            "compile_commands.json",
+            "compile_flags.txt",
+            ".git"
+        ),
+    },
+    
+    html = {
+        capabilities = capabilities,
+    },
+
+    cssls = {
+        capabilities = capabilities,
+        settings = {
+            css = { validate = true },
+            less = { validate = true },
+            scss = { validate = true },
+        },
+    },
+
+    vtsls = {
+        capabilities = capabilities,
+    },
+
+    vue_ls = {
+        filetypes = { "vue" },
+        init_options = {
+            vue = {
+                hybridMode = false,
+            },
+        },
+        settings = {
+            vue = {
+                updateImportsOnFileMove = {
+                    enabled = true,
+                },
+                javascript = {
+                    suggestions = true,
+                    inlayHints = true,
+                },
+                typescript = {
+                    suggestions = true,
+                    inlayHints = true,
+                },
+            },
+        },
+    }
+}
+
+for _, server in ipairs(servers) do
+    local opts = vim.tbl_deep_extend("force", {
+        capabilities = capabilities,
+        on_attach = on_attach,
+    }, server_settings[server] or {})
 
     lspconfig[server].setup(opts)
 end
