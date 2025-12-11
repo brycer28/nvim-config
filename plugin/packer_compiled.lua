@@ -49,8 +49,8 @@ local function save_profiles(threshold)
 end
 
 time([[Luarocks path setup]], true)
-local package_path_str = "/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1764593432/share/lua/5.1/?.lua;/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1764593432/share/lua/5.1/?/init.lua;/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1764593432/lib/luarocks/rocks-5.1/?.lua;/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1764593432/lib/luarocks/rocks-5.1/?/init.lua"
-local install_cpath_pattern = "/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1764593432/lib/lua/5.1/?.so"
+local package_path_str = "/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1765007043/share/lua/5.1/?.lua;/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1765007043/share/lua/5.1/?/init.lua;/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1765007043/lib/luarocks/rocks-5.1/?.lua;/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1765007043/lib/luarocks/rocks-5.1/?/init.lua"
+local install_cpath_pattern = "/Users/bryce.ritter/.cache/nvim/packer_hererocks/2.1.1765007043/lib/lua/5.1/?.so"
 if not string.find(package.path, package_path_str, 1, true) then
   package.path = package.path .. ';' .. package_path_str
 end
@@ -119,11 +119,6 @@ _G.packer_plugins = {
     path = "/Users/bryce.ritter/.local/share/nvim/site/pack/packer/start/friendly-snippets",
     url = "https://github.com/rafamadriz/friendly-snippets"
   },
-  ["gruvbox-material"] = {
-    loaded = true,
-    path = "/Users/bryce.ritter/.local/share/nvim/site/pack/packer/start/gruvbox-material",
-    url = "https://github.com/sainnhe/gruvbox-material"
-  },
   harpoon = {
     loaded = true,
     path = "/Users/bryce.ritter/.local/share/nvim/site/pack/packer/start/harpoon",
@@ -133,6 +128,12 @@ _G.packer_plugins = {
     loaded = true,
     path = "/Users/bryce.ritter/.local/share/nvim/site/pack/packer/start/harpoon-lualine",
     url = "https://github.com/letieu/harpoon-lualine"
+  },
+  ["kanagawa.nvim"] = {
+    config = { "\27LJ\2\nÌ\1\0\0\4\0\v\0\0186\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\4\0=\3\5\2B\0\2\0016\0\6\0009\0\a\0+\1\2\0=\1\b\0006\0\6\0009\0\t\0009\0\n\0'\2\1\0B\0\2\1K\0\1\0\16colorscheme\bcmd\18termguicolors\6o\bvim\15background\1\0\2\tdark\vdragon\nlight\nlotus\1\0\2\15background\0\ntheme\vdragon\nsetup\rkanagawa\frequire\0" },
+    loaded = true,
+    path = "/Users/bryce.ritter/.local/share/nvim/site/pack/packer/start/kanagawa.nvim",
+    url = "https://github.com/rebelot/kanagawa.nvim"
   },
   ["lazygit.nvim"] = {
     loaded = true,
@@ -207,6 +208,10 @@ _G.packer_plugins = {
 }
 
 time([[Defining packer_plugins]], false)
+-- Config for: kanagawa.nvim
+time([[Config for kanagawa.nvim]], true)
+try_loadstring("\27LJ\2\nÌ\1\0\0\4\0\v\0\0186\0\0\0'\2\1\0B\0\2\0029\0\2\0005\2\3\0005\3\4\0=\3\5\2B\0\2\0016\0\6\0009\0\a\0+\1\2\0=\1\b\0006\0\6\0009\0\t\0009\0\n\0'\2\1\0B\0\2\1K\0\1\0\16colorscheme\bcmd\18termguicolors\6o\bvim\15background\1\0\2\tdark\vdragon\nlight\nlotus\1\0\2\15background\0\ntheme\vdragon\nsetup\rkanagawa\frequire\0", "config", "kanagawa.nvim")
+time([[Config for kanagawa.nvim]], false)
 
 _G._packer.inside_compile = false
 if _G._packer.needs_bufread == true then

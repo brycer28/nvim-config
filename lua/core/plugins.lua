@@ -14,7 +14,22 @@ local packer_bootstrap = ensure_packer()
 return require("packer").startup(function(use)
 	use("wbthomason/packer.nvim")
 	-- use("neanias/everforest-nvim")
-	use("sainnhe/gruvbox-material")
+	-- use("sainnhe/gruvbox-material")
+    use({
+        "rebelot/kanagawa.nvim",
+        config = function()
+            require("kanagawa").setup({
+                theme = "dragon",
+                background = {
+                    dark = "dragon",
+                    light = "lotus",
+                },
+            })
+
+            vim.o.termguicolors = true
+            vim.cmd.colorscheme("kanagawa")
+        end,
+    })
 	use("nvim-tree/nvim-tree.lua")
 	use("nvim-tree/nvim-web-devicons")
 	use("nvim-lualine/lualine.nvim")
